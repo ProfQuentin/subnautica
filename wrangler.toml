@@ -1,0 +1,8 @@
+# Configuration Cloudflare Pages — Subnautica (site fan de Quentin)
+# Site 100 % statique et informatif : aucune base de données, aucune
+# API, aucun compte, aucun avis, aucune variable d'environnement.
+# Voir GUIDE-MISE-EN-LIGNE.md pour le guide pas à pas.
+
+name = "subnautica"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "public"

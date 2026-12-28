@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+  --text-5xl: 48px; --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #02182b;
+  --bg2: #04304d;
+  --surface: rgba(4, 42, 66, 0.72);
+  --surface-solid: #06314e;
+  --text: #f4fbff;
+  --dim: #a8c8d8;
+  --border: rgba(120, 220, 240, 0.28);
+  --accent: #19d3e6;
+  --accent2: #35f0c8;
+  --coral: #ff7a59;
+  --on-accent: #02222e;
+  --radius: 18px;
+  --space-surface: var(--surface-solid);
+  --space-surface-alt: var(--surface-solid);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: hidden; }
+.font-display { font-family: "Archivo", system-ui, sans-serif; }
+/* Days One : typographie du logo du jeu (Jovanny Lemonad, SIL OFL),
+   auto-hébergée pour s'afficher partout. */
+@font-face {
+  font-family: "Days One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/days-one.woff2") format("woff2");
+}
+.font-game { font-family: "Days One", "Archivo", system-ui, sans-serif; font-weight: 400; }
+
+/* Tous les titres du site en Days One, la typographie du logo du jeu
+   (demandé par Quentin) : sections, cartes, fiches, modales. Le texte
+   courant reste en police système, lisible. Days One n'existe qu'en
+   graisse 400 : on neutralise les font-black/extrabold sur les titres
+   pour éviter un faux gras synthétique. */
+h1, h2, h3, h4, .font-display {
+  font-family: "Days One", "Archivo", system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* Curseur de volume du lecteur musique intégré */
+input[type="range"].volume {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(120, 220, 240, 0.3);
+  outline-offset: 4px;
+}
+input[type="range"].volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #e6fbff;
+  box-shadow: 0 2px 10px rgba(0, 20, 40, 0.5);
+}
+input[type="range"].volume::-moz-range-thumb {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #e6fbff;
+}
+
+/* Barres de l'égaliseur du lecteur quand la musique joue */
+@keyframes eq-bounce { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.eq-bar { transform-origin: bottom; animation: eq-bounce 0.9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .eq-bar { animation: none; } }
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+}
+
+/* --- Océan : rayons de lumière statiques --- */
+.ocean-bg {
+  background:
+    radial-gradient(120% 70% at 70% -10%, rgba(64, 200, 235, 0.55), transparent 60%),
+    radial-gradient(80% 50% at 15% 0%, rgba(30, 160, 210, 0.4), transparent 55%),
+    linear-gradient(180deg, #0a5d8a 0%, #064a73 30%, #043457 62%, #02182b 100%);
+}
+.rays {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background:
+    conic-gradient(from 195deg at 72% -12%, transparent 0deg, rgba(180,240,255,0.16) 6deg, transparent 12deg, rgba(180,240,255,0.10) 20deg, transparent 27deg, rgba(180,240,255,0.14) 36deg, transparent 44deg, rgba(180,240,255,0.08) 54deg, transparent 62deg);
+  mix-blend-mode: screen;
+}
+
+/* Fondu du décor quand on change de jeu */
+@keyframes bg-fade { from { opacity: 0; } }
+.bg-fade { animation: bg-fade .7s ease; }
+
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: var(--radius);
+}
+.card-hover { transition: transform .25s ease, border-color .25s ease; }
+.card-hover:hover { transform: translateY(-3px); border-color: rgba(120,230,250,0.65); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card-hover { transition: none; }
+  .bg-fade { animation: none; }
+}
+
+/* Livre d'histoire : corps de lecture serif confortable, lettrine au
+   début de chaque chapitre. Les titres restent en Days One. */
+.book-text {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+}
+.book-dropcap::first-letter {
+  font-family: "Days One", Georgia, serif;
+  float: left;
+  font-size: 3.4em;
+  line-height: 0.82;
+  padding-right: 0.12em;
+  padding-top: 0.05em;
+  color: var(--accent);
+}
